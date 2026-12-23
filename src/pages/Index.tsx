@@ -5,6 +5,7 @@ import ServicesSection from "@/components/ServicesSection";
 import DifferentialsSection from "@/components/DifferentialsSection";
 import AudienceSection from "@/components/AudienceSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
+import SimuladorBand from "@/components/SimuladorBand";
 import CtaBand from "@/components/CtaBand";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import FaqSection from "@/components/FaqSection";
@@ -20,6 +21,7 @@ const Index = () => {
         <HeroSection />
         <AboutSection />
         <ServicesSection />
+        <SimuladorBand />
         <DifferentialsSection />
         <AudienceSection />
         <HowItWorksSection />

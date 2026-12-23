@@ -27,6 +27,7 @@ O objetivo do site é apresentar os serviços, transmitir confiança e levar o v
 | **Início** | Chamada principal, nota 5,0 no Google e ilustração animada de painel financeiro |
 | **Sobre** | Quem somos, com foto e selos de confiança |
 | **Serviços** | Abertura de empresas, contabilidade, assessoria fiscal e trabalhista, planejamento tributário e regularização |
+| **Simuladores** (`/simulador/`) | Seis simulações grátis que terminam no contato: Fator R, CBS e IBS, limite do MEI, autônomo ou empresa, custo de funcionário e check-up da empresa |
 | **Diferenciais** | Por que escolher a SOMELI |
 | **Para quem atendemos** | MEI, novos negócios, comércio, serviços, profissionais liberais e pessoa física |
 | **Como funciona** | Os 4 passos para começar |
@@ -128,6 +129,9 @@ src/
 - **Telefone, WhatsApp ou Instagram:** `src/lib/contato.ts`.
 - **Itens do menu:** `src/lib/navegacao.ts`. Cada link precisa apontar para um `id` existente na página, e um teste confere isso.
 - **Textos de uma seção:** o componente correspondente em `src/components/`.
+- **Simuladores:** perguntas, contas e textos de cada um em `src/lib/simulacoes/`. Valores oficiais em `src/lib/tributos2027.ts` e `src/lib/simulacaoSimples.ts` (revisar todo janeiro, com o contador).
+- **Novo simulador:** criar o arquivo em `src/lib/simulacoes/`, incluir em `index.ts` e copiar um `simulador/<slug>/index.html` com título e descrição próprios. Um teste confere.
+- **Contagem de visitas:** Umami, ligada pelo `ID_UMAMI` em `src/lib/visitas.ts`. Vazio = desligada.
 - **Cores da marca:** variáveis em `src/index.css`.
 
 ---

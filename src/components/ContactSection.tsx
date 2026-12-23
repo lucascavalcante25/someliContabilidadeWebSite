@@ -2,7 +2,9 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { MessageCircle, Mail, MapPin, Instagram, Phone, Clock } from "lucide-react";
-import emailjs from "@emailjs/browser";
+import { enviarContato } from "@/lib/email";
+import { registrar } from "@/lib/visitas";
+import { whatsappComTexto } from "@/lib/contato";
 
 const ContactSection = () => {
   const { ref, isVisible } = useScrollReveal();
@@ -15,28 +17,15 @@ const ContactSection = () => {
 
     setStatus("sending");
     try {
-      await emailjs.send(
-        "service_lj261ha",
-        "template_3l0y5ko",
-        {
-          from_name: formState.name,
-          from_email: formState.email,
-          to_name: "Equipe Someli Contabilidade",
-          message: formState.message,
-          reply_to: formState.email,
-        },
-        {
-          publicKey: "HGFKatXCyz7Fo4OA5",
-        }
-      );
+      await enviarContato({ nome: formState.name, email: formState.email, mensagem: formState.message });
 
       setStatus("success");
+      registrar("contato-email");
       setFormState({ name: "", email: "", message: "" });
       setTimeout(() => setStatus("idle"), 4000);
     } catch (error) {
       console.error("Erro ao enviar mensagem via EmailJS", error);
       setStatus("error");
-      setTimeout(() => setStatus("idle"), 4000);
     }
   };
 
@@ -181,8 +170,16 @@ const ContactSection = () => {
           </Button>
 
           {status === "error" && (
-            <p className="text-sm text-destructive text-center">
-              Erro ao enviar. Tente novamente.
+            <p role="alert" className="text-sm text-destructive text-center">
+              Não conseguimos enviar por aqui.{" "}
+              <a
+                href={whatsappComTexto(`Olá! Sou ${formState.name}. ${formState.message}`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold underline"
+              >
+                Mandar esta mensagem pelo WhatsApp
+              </a>
             </p>
           )}
         </form>

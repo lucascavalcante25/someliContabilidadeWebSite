@@ -39,12 +39,12 @@ const SiteHeader = () => {
         </a>
 
         {/* Desktop */}
-        <ul className="hidden items-center gap-6 xl:flex">
+        <ul className="hidden items-center gap-4 xl:flex 2xl:gap-6">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className={`relative text-sm font-medium transition-colors after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-primary after:transition-transform hover:after:scale-x-100 ${
+                className={`relative whitespace-nowrap text-sm font-medium transition-colors after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-primary after:transition-transform hover:after:scale-x-100 ${
                   claro ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"
                 }`}
               >
