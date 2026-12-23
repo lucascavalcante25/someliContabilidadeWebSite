@@ -39,7 +39,7 @@ const SiteHeader = () => {
         </a>
 
         {/* Desktop */}
-        <ul className="hidden items-center gap-4 xl:flex 2xl:gap-6">
+        <ul className="hidden items-center gap-4 xl:flex">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <a
